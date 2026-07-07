@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heal Advisory — Plataforma de QSHE com Inteligência Artificial</title>
+<meta name="description" content="Convertemos QSHE em transformação cultural de saúde. Plataforma de Qualidade, Segurança, Saúde e Meio Ambiente com Inteligência Artificial. Brasil, Angola, Portugal e México.">
+<style>
+  /* ==========================================================================
+     1. DESIGN TOKENS
+     ========================================================================== */
+  :root{
+    /* Cores — Marca */
+    --orange:#F2600A;
+    --orange-dark:#C24700;
+    --orange-light:#FDE7D6;
+
+    /* Cores — Institucional / Confiança */
+    --navy:#0B2545;
+    --navy-slate:#3C4A63;
+    --navy-light:#E8ECF2;
+
+    /* Cores — Pilares QSHE */
+    --pillar-qualidade:#2E5AAC;   /* Indigo */
+    --pillar-seguranca:#F2A900;   /* Âmbar-Segurança */
+    --pillar-saude:#17A6B4;       /* Teal */
+    --pillar-ambiente:#2FA65A;    /* Verde */
+
+    /* Neutros */
+    --bg:#FAFAF8;
+    --surface:#FFFFFF;
+    --border:#E5E4E0;
+    --text:#1B1B1A;
+    --text-secondary:#6B6A66;
+
+    /* Semânticos */
+    --success:#1E9E5A;
+    --alert:#F2A900;
+    --error:#D0342C;
+
+    /* Texto de ação sobre fundo claro (variante acessível do laranja p/ texto pequeno) */
+    --link:var(--orange-dark);
+
+    /* Tipografia */
+    --font-display:'Sora','Space Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --font-body:'Inter','Work Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --font-mono:'IBM Plex Mono','Roboto Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+
+    /* Raio */
+    --radius-xs:6px;
+    --radius-sm:10px;
+    --radius-md:16px;
+    --radius-lg:24px;
+    --radius-full:999px;
+
+    /* Sombra (base Navy) */
+    --shadow-sm:0 1px 3px rgba(11,37,69,0.06);
+    --shadow-md:0 4px 16px rgba(11,37,69,0.08);
+    --shadow-lg:0 12px 32px rgba(11,37,69,0.12);
+
+    /* Espaçamento — grid base 8px */
+    --space-2xs:4px;
+    --space-xs:8px;
+    --space-sm:16px;
+    --space-md:24px;
+    --space-lg:32px;
+    --space-xl:48px;
+    --space-2xl:64px;
+    --space-3xl:96px;
+
+    --header-h:72px;
+    --container-w:1200px;
+  }
+
+  /* ==========================================================================
+     2. RESET
+     ========================================================================== */
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 12px);}
+  body,h1,h2,h3,h4,p,figure,blockquote,dl,dd,ul,ol{margin:0;}
+  ul,ol{list-style:none;padding:0;}
+  img,picture,svg{display:block;max-width:100%;}
+  input,button,textarea,select{font:inherit;}
+  a{color:inherit;text-decoration:none;}
+  button{cursor:pointer;background:none;border:none;font:inherit;color:inherit;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{animation-duration:0.001ms !important;animation-iteration-count:1 !important;transition-duration:0.001ms !important;scroll-behavior:auto !important;}
+  }
+
+  body{
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.5;
+    color:var(--text);
+    background:var(--bg);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ==========================================================================
+     3. TIPOGRAFIA
+     ========================================================================== */
+  h1,h2,h3,h4{font-family:var(--font-display);color:var(--navy);letter-spacing:-0.01em;}
+  h1{font-weight:800;font-size:clamp(2rem,1.35rem + 3vw,3rem);line-height:1.15;}
+  h2{font-weight:700;font-size:clamp(1.6rem,1.35rem + 1.3vw,2.25rem);line-height:1.2;}
+  h3{font-weight:700;font-size:clamp(1.3rem,1.15rem + 0.8vw,1.75rem);line-height:1.28;}
+  h4{font-weight:600;font-size:clamp(1.125rem,1.05rem + 0.4vw,1.375rem);line-height:1.3;}
+  .body-lg{font-size:18px;line-height:28px;font-weight:400;}
+  .body-secondary{color:var(--text-secondary);}
+  .caption{font-size:13px;line-height:18px;color:var(--text-secondary);}
+  .eyebrow{
+    font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;
+    color:var(--navy-slate);font-family:var(--font-body);
+  }
+  .mono{font-family:var(--font-mono);}
+  .section-title{margin-bottom:var(--space-sm);}
+  .section-lead{color:var(--text-secondary);font-size:18px;line-height:28px;max-width:62ch;}
+  .visually-hidden{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  }
+
+  /* ==========================================================================
+     4. LAYOUT / UTILITÁRIOS
+     ========================================================================== */
+  .container{
+    width:100%;
+    max-width:var(--container-w);
+    margin-inline:auto;
+    padding-inline:var(--space-sm);
+  }
+  section{padding-block:var(--space-2xl);}
+  .section-alt{background:var(--surface);}
+  .section-navy{background:var(--navy);color:#fff;}
+  .section-navy h2,.section-navy h3,.section-navy h4{color:#fff;}
+  .section-header{margin-bottom:var(--space-xl);}
+  .section-header.centered{text-align:center;margin-inline:auto;}
+
+  .skip-link{
+    position:absolute;left:0;top:-48px;background:var(--orange);color:#fff;
+    padding:12px 20px;z-index:1000;border-radius:0 0 var(--radius-sm) 0;
+    transition:top .2s ease;font-weight:600;
+  }
+  .skip-link:focus{top:0;}
+
+  :focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:4px;}
+  .section-navy :focus-visible, .btn-outline-onnavy:focus-visible{outline-color:#fff;}
+
+  /* ==========================================================================
+     5. BOTÕES
+     ========================================================================== */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border-radius:var(--radius-full);
+    font-family:var(--font-body);
+    font-weight:700;
+    font-size:18px;
+    line-height:1;
+    padding:14px 28px;
+    min-height:44px;
+    white-space:nowrap;
+    transition:background-color .18s ease, color .18s ease, border-color .18s ease, transform .12s ease;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{background:var(--orange);color:#fff;border:1.5px solid var(--orange);}
+  .btn-primary:hover{background:var(--orange-dark);border-color:var(--orange-dark);}
+  .btn-secondary{background:transparent;color:var(--navy);border:1.5px solid var(--navy);}
+  .btn-secondary:hover{background:var(--navy-light);}
+  .btn-outline-onnavy{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,0.55);}
+  .btn-outline-onnavy:hover{background:rgba(255,255,255,0.12);border-color:#fff;}
+  .btn-ghost{
+    font-weight:600;color:var(--link);padding:4px 0;border-radius:2px;
+    display:inline-flex;align-items:center;gap:6px;font-size:16px;min-height:auto;
+  }
+  .btn-ghost .icon{width:16px;height:16px;transition:transform .18s ease;}
+  .btn-ghost:hover{text-decoration:underline;}
+  .btn-ghost:hover .icon{transform:translateX(3px);}
+  .btn-lg{font-size:19px;padding:16px 32px;min-height:52px;}
+  .btn-sm{font-size:15px;padding:10px 22px;min-height:44px;}
+
+  .btn-row{display:flex;flex-wrap:wrap;gap:var(--space-sm);align-items:center;}
+
+  /* ==========================================================================
+     6. ÍCONES
+     ========================================================================== */
+  .icon{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
+  .icon-badge{
+    width:52px;height:52px;border-radius:var(--radius-full);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    margin-bottom:var(--space-sm);
+  }
+  .icon-badge .icon{width:26px;height:26px;}
+
+  /* ==========================================================================
+     7. HEADER / NAVEGAÇÃO
+     ========================================================================== */
+  .site-header{
+    position:sticky;top:0;z-index:100;
+    background:var(--navy);
+    min-height:var(--header-h);
+    display:flex;align-items:center;
+    box-shadow:0 1px 0 rgba(255,255,255,0.08);
+  }
+  .site-header > .container{
+    display:flex;align-items:center;justify-content:space-between;gap:var(--space-sm);
+    min-height:var(--header-h);max-width:1480px;
+  }
+
+  .logo{display:flex;align-items:center;gap:8px;color:#fff;flex-shrink:0;}
+  .logo svg{width:32px;height:32px;}
+  .logo-word{font-family:var(--font-display);font-weight:800;font-size:17px;letter-spacing:-0.01em;line-height:1.1;white-space:nowrap;}
+  .logo-word span{display:block;font-family:var(--font-body);font-weight:500;font-size:9px;letter-spacing:0.14em;color:var(--orange);text-transform:uppercase;}
+
+  .primary-nav{display:none;min-width:0;}
+  .primary-nav ul{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;}
+  .primary-nav a, .nav-dropdown > summary{
+    color:rgba(255,255,255,0.88);font-size:14px;font-weight:500;
+    padding:8px 10px;display:inline-flex;align-items:center;gap:3px;
+    border-radius:4px;white-space:nowrap;
+  }
+  .primary-nav a:hover, .nav-dropdown[open] > summary, .nav-dropdown > summary:hover{color:#fff;background:rgba(255,255,255,0.08);}
+
+  .nav-dropdown{position:relative;}
+  .nav-dropdown > summary{list-style:none;cursor:pointer;}
+  .nav-dropdown > summary::-webkit-details-marker{display:none;}
+  .nav-dropdown > summary .icon{width:14px;height:14px;transition:transform .18s ease;}
+  .nav-dropdown[open] > summary .icon{transform:rotate(180deg);}
+  .nav-dropdown .dropdown-panel{
+    position:absolute;top:calc(100% + 10px);left:0;min-width:220px;
+    background:#fff;border-radius:var(--radius-md);box-shadow:var(--shadow-lg);
+    padding:var(--space-xs);
+  }
+  .nav-dropdown .dropdown-panel a{
+    display:block;color:var(--text);font-size:15px;font-weight:500;
+    padding:10px 12px;border-radius:var(--radius-sm);
+  }
+  .nav-dropdown .dropdown-panel a:hover{background:var(--navy-light);color:var(--navy);}
+
+  .header-cta{display:none;}
+  .nav-toggle{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:44px;height:44px;color:#fff;border-radius:var(--radius-sm);
+  }
+  .nav-toggle:hover{background:rgba(255,255,255,0.1);}
+  .nav-toggle .icon-close{display:none;}
+  .nav-toggle[aria-expanded="true"] .icon-menu{display:none;}
+  .nav-toggle[aria-expanded="true"] .icon-close{display:block;}
+
+  .mobile-panel{
+    display:none;position:fixed;inset:var(--header-h) 0 0 0;background:var(--navy);
+    z-index:99;overflow-y:auto;
+  }
+  .mobile-panel.is-open{display:block;}
+  .mobile-panel .container{padding-block:var(--space-lg);}
+  .mobile-panel ul{display:flex;flex-direction:column;}
+  .mobile-panel > .container > ul > li{border-bottom:1px solid rgba(255,255,255,0.12);}
+  .mobile-panel a, .mobile-panel .nav-dropdown > summary{
+    color:#fff;font-size:18px;font-weight:600;padding:16px 4px;display:flex;align-items:center;justify-content:space-between;
+  }
+  .mobile-panel .nav-dropdown{border:none;}
+  .mobile-panel .nav-dropdown > summary::-webkit-details-marker{display:none;}
+  .mobile-panel .nav-dropdown .dropdown-panel{
+    position:static;box-shadow:none;background:transparent;padding:0 0 12px 0;
+  }
+  .mobile-panel .nav-dropdown .dropdown-panel a{color:rgba(255,255,255,0.8);font-size:16px;font-weight:500;padding:10px 4px;}
+  .mobile-panel .header-cta{display:block;margin-top:var(--space-md);width:100%;}
+  .mobile-panel .btn{width:100%;}
+
+  /* ==========================================================================
+     8. HERO
+     ========================================================================== */
+  .hero{
+    background:linear-gradient(160deg,var(--navy) 0%, #123063 100%);
+    color:#fff;padding-block:var(--space-2xl);position:relative;overflow:hidden;
+  }
+  .hero .container{display:grid;gap:var(--space-xl);align-items:center;}
+  .hero-eyebrow{color:var(--orange-light);}
+  .hero h1{color:#fff;margin-top:var(--space-sm);}
+  .hero .body-lg{color:rgba(255,255,255,0.82);margin-top:var(--space-md);max-width:56ch;}
+  .hero .btn-row{margin-top:var(--space-lg);}
+  .hero-badge{
+    margin-top:var(--space-md);display:flex;gap:10px;align-items:flex-start;
+    color:rgba(255,255,255,0.62);font-size:13px;line-height:18px;max-width:46ch;
+  }
+  .hero-badge .icon{width:16px;height:16px;flex-shrink:0;margin-top:2px;color:var(--orange-light);}
+
+  .hero-visual{
+    background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);
+    border-radius:var(--radius-lg);padding:var(--space-lg);
+    display:grid;gap:var(--space-sm);
+  }
+  .hero-visual .stat-tile{
+    background:rgba(255,255,255,0.06);border-radius:var(--radius-md);
+    padding:var(--space-md);display:flex;align-items:center;gap:var(--space-sm);
+  }
+  .hero-visual .stat-tile .icon-badge{margin:0;width:44px;height:44px;}
+  .hero-visual .stat-tile .icon-badge .icon{width:22px;height:22px;}
+  .hero-visual .stat-value{font-family:var(--font-mono);font-size:20px;font-weight:600;color:#fff;}
+  .hero-visual .stat-label{font-size:13px;color:rgba(255,255,255,0.62);}
+
+  /* ==========================================================================
+     9. REVEAL ANIMATION
+     ========================================================================== */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.is-visible{opacity:1;transform:translateY(0);}
+  .reveal-delay-1{transition-delay:.08s;}
+  .reveal-delay-2{transition-delay:.16s;}
+  .reveal-delay-3{transition-delay:.24s;}
+
+  /* ==========================================================================
+     10. DORES QUE RESOLVEMOS
+     ========================================================================== */
+  .pain-list{display:grid;gap:var(--space-sm);margin-top:var(--space-lg);}
+  .pain-item{
+    display:flex;gap:var(--space-sm);align-items:flex-start;
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);
+    padding:var(--space-md);
+  }
+  .pain-item .icon{color:var(--error);flex-shrink:0;margin-top:2px;}
+  .pain-item p{font-size:16px;color:var(--text);}
+  .transition-line{
+    margin-top:var(--space-xl);padding-top:var(--space-xl);border-top:1px solid var(--border);
+    font-family:var(--font-display);font-weight:700;font-size:clamp(1.25rem,1.1rem + 0.8vw,1.6rem);
+    color:var(--navy);max-width:52ch;
+  }
+
+  /* ==========================================================================
+     11. SOLUÇÃO — 3 PILARES
+     ========================================================================== */
+  .solution-grid{display:grid;gap:var(--space-md);margin-top:var(--space-xl);}
+  .solution-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);
+    padding:var(--space-lg);
+  }
+  .solution-card .icon-badge{background:var(--orange-light);color:var(--orange-dark);}
+  .solution-card h3{margin-bottom:var(--space-xs);}
+  .solution-card p{color:var(--text-secondary);}
+
+  /* ==========================================================================
+     12. CARDS DE MÓDULO / SERVIÇO (padrão QSHE)
+     ========================================================================== */
+  .card-grid{display:grid;gap:var(--space-lg);margin-top:var(--space-xl);}
+  .module-card{
+    position:relative;background:var(--surface);border:1px solid var(--border);
+    border-radius:var(--radius-md);padding:var(--space-lg);padding-top:calc(var(--space-lg) + 4px);
+    overflow:hidden;
+  }
+  .module-card::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--pillar-color,var(--navy));
+  }
+  .module-card .icon-badge{background:color-mix(in srgb, var(--pillar-color,var(--navy)) 12%, white);color:var(--pillar-color,var(--navy));}
+  .module-card .eyebrow{color:var(--pillar-color,var(--navy-slate));}
+  .module-card h4{margin:var(--space-2xs) 0 var(--space-xs);}
+  .module-card p{color:var(--text-secondary);font-size:15px;}
+
+  .service-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);
+    padding:var(--space-lg);display:flex;flex-direction:column;
+  }
+  .service-card .service-top{display:flex;align-items:center;gap:var(--space-sm);margin-bottom:var(--space-sm);}
+  .service-card .icon-badge{margin:0;background:color-mix(in srgb, var(--pillar-color,var(--navy)) 12%, white);color:var(--pillar-color,var(--navy));width:44px;height:44px;}
+  .service-card .icon-badge .icon{width:22px;height:22px;}
+  .service-card .eyebrow{color:var(--pillar-color,var(--navy-slate));}
+  .service-card h4{margin-bottom:var(--space-xs);}
+  .service-card p{color:var(--text-secondary);font-size:15px;flex-grow:1;}
+  .service-card .btn-ghost{margin-top:var(--space-sm);}
+
+  .modules-lead, .services-lead{margin-top:var(--space-sm);}
+
+  /* ==========================================================================
+     13. SEGMENTOS
+     ========================================================================== */
+  .segment-grid{display:grid;gap:var(--space-md);margin-top:var(--space-xl);}
+  .segment-card{
+    background:var(--navy);color:#fff;border-radius:var(--radius-lg);
+    padding:var(--space-lg);
+  }
+  .segment-card .icon-badge{background:rgba(255,255,255,0.1);color:var(--orange-light);}
+  .segment-card h3{color:#fff;margin-bottom:var(--space-xs);}
+  .segment-card p{color:rgba(255,255,255,0.72);}
+
+  /* ==========================================================================
+     14. IA EM DESTAQUE
+     ========================================================================== */
+  .ai-grid{display:grid;gap:var(--space-md);margin-top:var(--space-xl);}
+  .ai-card{
+    background:var(--surface);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);
+    padding:var(--space-md);transition:box-shadow .2s ease, transform .2s ease;
+  }
+  .ai-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);}
+  .ai-card .icon-badge{background:var(--navy-light);color:var(--navy);width:44px;height:44px;}
+  .ai-card .icon-badge .icon{width:22px;height:22px;}
+  .ai-card h4{font-size:17px;margin-bottom:var(--space-2xs);}
+  .ai-card p{color:var(--text-secondary);font-size:14px;line-height:22px;}
+
+  /* ==========================================================================
+     15. COBERTURA MULTI-PAÍS
+     ========================================================================== */
+  .country-grid{display:grid;gap:var(--space-md);margin-top:var(--space-xl);}
+  .country-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);
+    padding:var(--space-lg);
+  }
+  .country-flag{font-size:32px;line-height:1;margin-bottom:var(--space-sm);}
+  .country-card h3{margin-bottom:var(--space-xs);font-size:20px;}
+  .country-card p{color:var(--text-secondary);font-size:15px;}
+  .country-closing{
+    margin-top:var(--space-xl);text-align:center;font-family:var(--font-display);
+    font-weight:700;font-size:clamp(1.3rem,1.1rem + 1vw,1.8rem);color:var(--navy);
+  }
+
+  /* ==========================================================================
+     16. USUÁRIOS
+     ========================================================================== */
+  .user-grid{display:grid;gap:var(--space-md);margin-top:var(--space-xl);}
+  .user-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);
+    padding:var(--space-lg);text-align:left;
+  }
+  .user-card .icon-badge{background:var(--orange-light);color:var(--orange-dark);}
+  .user-card h4{margin-bottom:var(--space-xs);}
+  .user-card p{color:var(--text-secondary);font-size:15px;}
+
+  /* ==========================================================================
+     17. INSTITUCIONAL
+     ========================================================================== */
+  .manifesto-card{
+    margin-top:var(--space-xl);background:var(--surface);border:1px solid var(--border);
+    border-radius:var(--radius-lg);padding:var(--space-xl);
+    display:flex;flex-direction:column;gap:var(--space-md);align-items:flex-start;
+  }
+  .manifesto-card .icon-badge{background:var(--navy-light);color:var(--navy);}
+  .manifesto-card p{color:var(--text-secondary);max-width:60ch;}
+
+  /* ==========================================================================
+     18. CTA DE CONVERSÃO
+     ========================================================================== */
+  .cta-section{
+    background:linear-gradient(160deg,var(--navy) 0%, #123063 100%);color:#fff;text-align:center;
+  }
+  .cta-section h2{color:#fff;}
+  .cta-section p{color:rgba(255,255,255,0.78);max-width:56ch;margin-inline:auto;margin-top:var(--space-sm);}
+  .cta-section .btn-row{justify-content:center;margin-top:var(--space-lg);}
+  .cta-note{margin-top:var(--space-md);color:rgba(255,255,255,0.55);font-size:14px;max-width:60ch;margin-inline:auto;}
+
+  /* ==========================================================================
+     19. FAQ
+     ========================================================================== */
+  .faq-list{max-width:840px;margin:var(--space-xl) auto 0;display:grid;gap:var(--space-sm);}
+  .faq-item{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);
+    overflow:hidden;
+  }
+  .faq-item summary{
+    list-style:none;cursor:pointer;padding:var(--space-md) var(--space-lg);
+    display:flex;align-items:center;justify-content:space-between;gap:var(--space-sm);
+    font-family:var(--font-display);font-weight:600;font-size:17px;color:var(--navy);
+  }
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-item summary .icon{color:var(--orange-dark);transition:transform .2s ease;}
+  .faq-item[open] summary .icon{transform:rotate(180deg);}
+  .faq-item .faq-answer{padding:0 var(--space-lg) var(--space-md);color:var(--text-secondary);}
+
+  /* ==========================================================================
+     20. FOOTER
+     ========================================================================== */
+  .site-footer{background:var(--navy);color:rgba(255,255,255,0.72);padding-block:var(--space-2xl) var(--space-lg);}
+  .footer-grid{display:grid;gap:var(--space-xl);}
+  .footer-brand .logo{margin-bottom:var(--space-sm);}
+  .footer-brand p{color:rgba(255,255,255,0.55);font-size:14px;max-width:32ch;}
+  .footer-col h4{color:#fff;font-size:15px;margin-bottom:var(--space-sm);}
+  .footer-col ul{display:grid;gap:10px;}
+  .footer-col a{color:rgba(255,255,255,0.68);font-size:15px;}
+  .footer-col a:hover{color:#fff;text-decoration:underline;}
+  .footer-bottom{
+    margin-top:var(--space-2xl);padding-top:var(--space-lg);border-top:1px solid rgba(255,255,255,0.12);
+    font-size:13px;color:rgba(255,255,255,0.5);
+  }
+
+  /* ==========================================================================
+     21. RESPONSIVO — TABLET (>=768px)
+     ========================================================================== */
+  @media (min-width:768px){
+    section{padding-block:80px;}
+    .hero{padding-block:96px;}
+    .hero .container{grid-template-columns:1.1fr 0.9fr;}
+    .solution-grid{grid-template-columns:repeat(3,1fr);}
+    .card-grid.modules-grid{grid-template-columns:repeat(2,1fr);}
+    .card-grid.services-grid{grid-template-columns:repeat(2,1fr);}
+    .segment-grid{grid-template-columns:repeat(3,1fr);}
+    .ai-grid{grid-template-columns:repeat(2,1fr);}
+    .country-grid{grid-template-columns:repeat(2,1fr);}
+    .user-grid{grid-template-columns:repeat(2,1fr);}
+    .footer-grid{grid-template-columns:1.3fr 1fr 1fr 1fr;}
+    .pain-list{grid-template-columns:repeat(2,1fr);}
+  }
+
+  /* ==========================================================================
+     22. RESPONSIVO — DESKTOP (>=1024px)
+     ========================================================================== */
+  @media (min-width:1024px){
+    .card-grid.modules-grid{grid-template-columns:repeat(3,1fr);}
+    .card-grid.services-grid{grid-template-columns:repeat(3,1fr);}
+    .ai-grid{grid-template-columns:repeat(4,1fr);}
+    .user-grid{grid-template-columns:repeat(4,1fr);}
+    section{padding-block:var(--space-3xl);}
+    .hero{padding-block:112px;}
+  }
+
+  /* Navegação completa só aparece quando há espaço horizontal suficiente
+     para os 9 itens do menu sem quebrar linha ou cortar o CTA. */
+  @media (min-width:1440px){
+    .primary-nav{display:block;}
+    .header-cta{display:inline-flex;}
+    .nav-toggle{display:none;}
+    .mobile-panel{display:none !important;}
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
+
+<!-- Sprite de ícones (uso interno via <use>) -->
+<svg style="display:none" aria-hidden="true">
+  <defs>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></symbol>
+    <symbol id="icon-chevron-down" viewBox="0 0 24 24"><polyline points="5 8 12 15 19 8"/></symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="13 5 20 12 13 19"/></symbol>
+    <symbol id="icon-alert-triangle" viewBox="0 0 24 24"><path d="M12 4 2 20h20L12 4Z"/><line x1="12" y1="10" x2="12" y2="15"/><circle cx="12" cy="18" r="0.6" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-shield-check" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.6 3.4 7.9 8 9 4.6-1.1 8-4.4 8-9V6l-8-3Z"/><polyline points="8.5 12.5 11 15 15.5 9.5"/></symbol>
+    <symbol id="icon-hard-hat" viewBox="0 0 24 24"><path d="M4 16c0-4.4 3.6-8 8-8s8 3.6 8 8"/><rect x="3" y="16" width="18" height="3" rx="1"/><line x1="12" y1="4" x2="12" y2="8"/></symbol>
+    <symbol id="icon-heart-pulse" viewBox="0 0 24 24"><path d="M12 20 4 12.5C1.8 10.3 2 6.8 4.3 4.9c2-1.6 4.8-1.2 6.4.5l1.3 1.4 1.3-1.4c1.6-1.7 4.4-2.1 6.4-.5 2.3 1.9 2.5 5.4.3 7.6L12 20Z"/><polyline points="7 12 9.5 12 11 9.5 13 14.5 14.5 12 17 12"/></symbol>
+    <symbol id="icon-leaf" viewBox="0 0 24 24"><path d="M20 4C10 4 4 10 4 18v2h2c8 0 14-6 14-16Z"/><path d="M6 18C10 14 14 10 18 6"/></symbol>
+    <symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><line x1="3" y1="12" x2="21" y2="12"/></symbol>
+    <symbol id="icon-badge-star" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 21l5-2.5L17 21l-1.5-7"/></symbol>
+    <symbol id="icon-umbrella" viewBox="0 0 24 24"><path d="M3 11a9 9 0 0 1 18 0Z"/><line x1="12" y1="11" x2="12" y2="19"/><path d="M12 19a2 2 0 0 1-4 0"/></symbol>
+    <symbol id="icon-clipboard-check" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2.5" width="6" height="3" rx="1"/><polyline points="8.5 12.5 11 15 15.5 9.5"/></symbol>
+    <symbol id="icon-graduation-cap" viewBox="0 0 24 24"><path d="M2 8 12 4l10 4-10 4Z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/><line x1="21" y1="8" x2="21" y2="14"/></symbol>
+    <symbol id="icon-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-search-doc" viewBox="0 0 24 24"><rect x="4" y="3" width="12" height="16" rx="1.5"/><line x1="7" y1="8" x2="13" y2="8"/><line x1="7" y1="12" x2="11" y2="12"/><circle cx="17" cy="17" r="3.2"/><line x1="19.3" y1="19.3" x2="22" y2="22"/></symbol>
+    <symbol id="icon-gear-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6l-7-3Z"/><circle cx="12" cy="11" r="2.4"/><line x1="12" y1="6.5" x2="12" y2="8.2"/><line x1="12" y1="13.8" x2="12" y2="15.5"/><line x1="8.3" y1="11" x2="9.6" y2="11"/><line x1="14.4" y1="11" x2="15.7" y2="11"/></symbol>
+    <symbol id="icon-calendar-heart" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/><path d="M12 17.5 9.3 15c-1-.9-.9-2.5.2-3.3.9-.6 2-.4 2.5.5.5-.9 1.6-1.1 2.5-.5 1.1.8 1.2 2.4.2 3.3Z"/></symbol>
+    <symbol id="icon-brain" viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-1 5.8 3 3 0 0 0 2 5.1 3 3 0 0 0 5-1.9V6a2 2 0 0 0-3-2Z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 1 5.8 3 3 0 0 1-2 5.1 3 3 0 0 1-5-1.9V6a2 2 0 0 1 3-2Z"/></symbol>
+    <symbol id="icon-map-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></symbol>
+    <symbol id="icon-bell" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 4 1.5 5.5 2 6H4c.5-.5 2-2 2-6Z"/><path d="M10 19a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="icon-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="21.5"/><line x1="8.5" y1="21.5" x2="15.5" y2="21.5"/></symbol>
+    <symbol id="icon-chat-question" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-4 4v-4H4Z"/><path d="M10 9.5c0-1.2 1-2 2-2s2 .8 2 1.7c0 1.3-2 1.3-2 3"/><circle cx="12" cy="14.7" r="0.6" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-building" viewBox="0 0 24 24"><rect x="4" y="3" width="10" height="18"/><rect x="14" y="9" width="6" height="12"/><line x1="7" y1="7" x2="7" y2="7.01"/><line x1="11" y1="7" x2="11" y2="7.01"/><line x1="7" y1="11" x2="7" y2="11.01"/><line x1="11" y1="11" x2="11" y2="11.01"/><line x1="7" y1="15" x2="7" y2="15.01"/><line x1="11" y1="15" x2="11" y2="15.01"/></symbol>
+    <symbol id="icon-network" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="12" cy="13" r="2.2"/><circle cx="5" cy="20" r="2.2"/><circle cx="19" cy="20" r="2.2"/><line x1="6.6" y1="7.6" x2="10.6" y2="11.6"/><line x1="17.4" y1="7.6" x2="13.4" y2="11.6"/><line x1="10.6" y1="14.4" x2="6.6" y2="18.4"/><line x1="13.4" y1="14.4" x2="17.4" y2="18.4"/></symbol>
+    <symbol id="icon-scale" viewBox="0 0 24 24"><line x1="12" y1="3" x2="12" y2="20"/><line x1="5" y1="6" x2="19" y2="6"/><path d="M5 6 2 12a3 3 0 0 0 6 0Z"/><path d="M19 6l-3 6a3 3 0 0 0 6 0Z"/><line x1="8" y1="21" x2="16" y2="21"/></symbol>
+    <symbol id="icon-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.3"/><path d="M15.5 14c2.5.3 4.5 2.5 4.5 6"/></symbol>
+    <symbol id="icon-file-check" viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H6Z"/><polyline points="14 2 14 6 18 6"/><polyline points="9 13.5 11 15.5 15.5 11"/></symbol>
+    <symbol id="icon-search-shield" viewBox="0 0 24 24"><path d="M11 3 5 5.5v5.2c0 4 2.6 6.6 6 7.8 3.4-1.2 6-3.8 6-7.8V5.5L11 3Z"/><circle cx="17.5" cy="17.5" r="3"/><line x1="19.8" y1="19.8" x2="22" y2="22"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v13"/><polyline points="7 11 12 16 17 11"/><path d="M4 18v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></symbol>
+    <symbol id="icon-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="3" y1="12" x2="21" y2="12"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="container">
+    <a href="#hero" class="logo" aria-label="Heal Advisory — Positive Change, ir para o início">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M40 24a16 16 0 1 1-6-12.5" fill="none" stroke="var(--orange)" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <span class="logo-word">HEAL ADVISORY<span>Positive Change</span></span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Navegação principal">
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li>
+          <details class="nav-dropdown">
+            <summary aria-haspopup="true">Institucional <svg class="icon" aria-hidden="true"><use href="#icon-chevron-down"/></svg></summary>
+            <div class="dropdown-panel">
+              <a href="#institucional">Manifesto (baixar em PDF)</a>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="nav-dropdown">
+            <summary aria-haspopup="true">Plataforma <svg class="icon" aria-hidden="true"><use href="#icon-chevron-down"/></svg></summary>
+            <div class="dropdown-panel">
+              <a href="#modulos">Módulos</a>
+              <a href="#servicos">Serviços</a>
+            </div>
+          </details>
+        </li>
+        <li><a href="#segmentos">Soluções por Segmento</a></li>
+        <li><a href="#ia">Inteligência Artificial</a></li>
+        <li><a href="#paises">Países Atendidos</a></li>
+        <li><a href="#usuarios">Usuários</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#cta">Contato</a></li>
+      </ul>
+    </nav>
+
+    <a href="#cta" class="btn btn-sm btn-outline-onnavy header-cta">Agendar Demonstração</a>
+
+    <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobilePanel" aria-label="Abrir menu de navegação">
+      <svg class="icon icon-menu" aria-hidden="true"><use href="#icon-menu"/></svg>
+      <svg class="icon icon-close" aria-hidden="true"><use href="#icon-close"/></svg>
+    </button>
+  </div>
+
+  <div class="mobile-panel" id="mobilePanel">
+    <div class="container">
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li>
+          <details class="nav-dropdown">
+            <summary>Institucional <svg class="icon" aria-hidden="true"><use href="#icon-chevron-down"/></svg></summary>
+            <div class="dropdown-panel">
+              <a href="#institucional">Manifesto (baixar em PDF)</a>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="nav-dropdown">
+            <summary>Plataforma <svg class="icon" aria-hidden="true"><use href="#icon-chevron-down"/></svg></summary>
+            <div class="dropdown-panel">
+              <a href="#modulos">Módulos</a>
+              <a href="#servicos">Serviços</a>
+            </div>
+          </details>
+        </li>
+        <li><a href="#segmentos">Soluções por Segmento</a></li>
+        <li><a href="#ia">Inteligência Artificial</a></li>
+        <li><a href="#paises">Países Atendidos</a></li>
+        <li><a href="#usuarios">Usuários</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#cta">Contato</a></li>
+      </ul>
+      <a href="#cta" class="btn btn-primary header-cta">Agendar Demonstração</a>
+    </div>
+  </div>
+</header>
+
+<main id="main-content">
+
+  <!-- ============================= HERO ============================= -->
+  <section id="hero" class="hero" aria-labelledby="hero-heading">
+    <div class="container">
+      <div class="reveal is-visible">
+        <p class="eyebrow hero-eyebrow">Plataforma de QSHE com Inteligência Artificial</p>
+        <h1 id="hero-heading">A próxima geração da gestão inteligente de risco corporativo.</h1>
+        <p class="body-lg">Convertemos QSHE em transformação cultural de saúde. Ao integrar Segurança, Saúde, Meio Ambiente e Qualidade em uma inteligência única, promovemos a saúde física, mental e social de colaboradores, consumidores e comunidades, construindo organizações que crescem com tecnologia, responsabilidade e impacto real.</p>
+        <div class="btn-row">
+          <a href="#cta" class="btn btn-primary btn-lg">Agendar uma Demonstração</a>
+          <a href="#modulos" class="btn btn-outline-onnavy btn-lg">Conhecer a Plataforma</a>
+        </div>
+        <p class="hero-badge">
+          <svg class="icon" aria-hidden="true"><use href="#icon-shield-check"/></svg>
+          Usado por empresas dos setores de óleo e gás, construção, mineração e indústria.
+        </p>
+      </div>
+
+      <div class="hero-visual reveal is-visible reveal-delay-2" role="img" aria-label="Painel ilustrativo de indicadores de QSHE monitorados em tempo real pela plataforma Heal Advisory">
+        <div class="stat-tile">
+          <span class="icon-badge" style="background:rgba(46,90,172,0.25);color:#8fb0ee;"><svg class="icon" aria-hidden="true"><use href="#icon-badge-star"/></svg></span>
+          <span>
+            <span class="stat-value">99,2%</span><br>
+            <span class="stat-label">Conformidade documental monitorada</span>
+          </span>
+        </div>
+        <div class="stat-tile">
+          <span class="icon-badge" style="background:rgba(23,166,180,0.25);color:#7fd9e0;"><svg class="icon" aria-hidden="true"><use href="#icon-heart-pulse"/></svg></span>
+          <span>
+            <span class="stat-value">4 países</span><br>
+            <span class="stat-label">Brasil · Angola · Portugal · México</span>
+          </span>
+        </div>
+        <div class="stat-tile">
+          <span class="icon-badge" style="background:rgba(242,169,0,0.25);color:#f7cf6b;"><svg class="icon" aria-hidden="true"><use href="#icon-hard-hat"/></svg></span>
+          <span>
+            <span class="stat-value">IA ativa</span><br>
+            <span class="stat-label">Alertas e relatórios gerados automaticamente</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DORES QUE RESOLVEMOS ===================== -->
+  <section id="dores" aria-labelledby="dores-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="eyebrow">O cenário atual</p>
+        <h2 id="dores-heading" class="section-title">Se a sua operação em QSHE ainda depende de planilhas soltas, PDFs perdidos e prazos vencidos, você conhece esse cenário:</h2>
+      </div>
+
+      <ul class="pain-list">
+        <li class="pain-item reveal">
+          <svg class="icon" aria-hidden="true"><use href="#icon-alert-triangle"/></svg>
+          <p>Documentos de conformidade vencendo sem alerta, colocando a certificação em risco</p>
+        </li>
+        <li class="pain-item reveal reveal-delay-1">
+          <svg class="icon" aria-hidden="true"><use href="#icon-alert-triangle"/></svg>
+          <p>QSHE, RH, compliance e financeiro operando de forma desconectada — cada área com seus próprios dados, processos e sistemas</p>
+        </li>
+        <li class="pain-item reveal reveal-delay-2">
+          <svg class="icon" aria-hidden="true"><use href="#icon-alert-triangle"/></svg>
+          <p>Relatórios de auditoria (ISO 45001, ISO 45003, ISO 14001, GRI, ISO 27001) montados manualmente, mês após mês</p>
+        </li>
+        <li class="pain-item reveal">
+          <svg class="icon" aria-hidden="true"><use href="#icon-alert-triangle"/></svg>
+          <p>Falta de visibilidade em tempo real sobre riscos, afastamentos e indicadores</p>
+        </li>
+        <li class="pain-item reveal reveal-delay-1">
+          <svg class="icon" aria-hidden="true"><use href="#icon-alert-triangle"/></svg>
+          <p>Processos diferentes — e sistemas diferentes — para cada país onde a empresa opera</p>
+        </li>
+      </ul>
+
+      <p class="transition-line reveal">A Heal Advisory foi criada para acabar com essa fragmentação — conectando QSHE, RH, compliance e financeiro em uma única inteligência.</p>
+    </div>
+  </section>
+
+  <!-- ============================ SOLUÇÃO ============================ -->
+  <section id="solucao" class="section-alt" aria-labelledby="solucao-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="eyebrow">A solução</p>
+        <h2 id="solucao-heading" class="section-title">A próxima geração da gestão inteligente de risco corporativo.</h2>
+        <p class="section-lead">Convertemos QSHE em transformação cultural de saúde. Ao integrar Segurança, Saúde, Meio Ambiente e Qualidade em uma inteligência única, promovemos a saúde física, mental e social de colaboradores, consumidores e comunidades, construindo organizações que crescem com tecnologia, responsabilidade e impacto real.</p>
+      </div>
+
+      <div class="solution-grid">
+        <div class="solution-card reveal">
+          <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-globe"/></svg></span>
+          <h3>Centralização</h3>
+          <p>Todos os dados de qualidade, segurança, saúde e meio ambiente em um só lugar, acessíveis por perfil de acesso e por empresa.</p>
+        </div>
+        <div class="solution-card reveal reveal-delay-1">
+          <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-brain"/></svg></span>
+          <h3>Automação com IA</h3>
+          <p>Alertas de publicações regulatórias, identificação de risco por setor empresarial, envio de convocatórias, prontuários, atestados de aptidão laboral, controle de EPIs, controle de incidentes, formação, relatórios de auditoria e dashboards preenchidos e analisados automaticamente por Inteligência Artificial.</p>
+        </div>
+        <div class="solution-card reveal reveal-delay-2">
+          <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-shield-check"/></svg></span>
+          <h3>Conformidade Local</h3>
+          <p>Regras, prazos e exigências legais adaptados a cada país atendido — sem improviso, sem retrabalho manual.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= MÓDULOS DA PLATAFORMA ==================== -->
+  <section id="modulos" aria-labelledby="modulos-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="eyebrow">Módulo a módulo</p>
+        <h2 id="modulos-heading" class="section-title">Um sistema, todos os módulos que a sua operação precisa</h2>
+        <p class="section-lead modules-lead">Da contratação do trabalhador à auditoria de conformidade, a Heal Advisory acompanha todo o ciclo em um único ambiente.</p>
+      </div>
+
+      <div class="card-grid modules-grid">
+        <article class="module-card reveal" style="--pillar-color:var(--pillar-qualidade)">
+          <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-shield-check"/></svg></span>
+          <p class="eyebrow">Módulo</p>
+          <h4>Compliance</h4>
+          <p>Monitoramento contínuo de mudanças legais e gestão de obrigações por país e por projeto.</p>
+        </article>
+        <article class="module-card reveal reveal-delay-1" style="--pillar-color:var(--pillar-qualidade)">
+          <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-badge-star"/></svg></span>
+          <p class="eyebrow">Módulo</p>
+          <h4>Qualidade</h4>
+          <p>Relatório SGI com os indicadores de Qualidade, Segurança, Saúde e Meio Ambiente consolidados.</p>
+        </article>
+        <article class="module-card reveal reveal-delay-2" style="--pillar-color:var(--pillar-seguranca)">
+          <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-hard-hat"/></svg></span>
+          <p class="eyebrow">Módulo</p>
+          <h4>Segurança</h4>
+          <p>Mapa de risco, PGR, controle de EPIs, incidentes/acidentes e relatórios para seguradora e órgão regulador.</p>
+        </article>
+        <article class="module-card reveal" style="--pillar-color:var(--pillar-saude)">
+          <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-heart-pulse"/></svg></span>
+          <p class="eyebrow">Módulo</p>
+          <h4>Saúde</h4>
+          <p>Agendamentos, prontuário digital, atestado de aptidão laboral, programas de prevenção e bem-estar, absenteísmo, insumos e coordenação com a rede externa.</p>
+        </article>
+        <article class="module-card reveal reveal-delay-1" style="--pillar-color:var(--pillar-ambiente)">
+          <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-leaf"/></svg></span>
+          <p class="eyebrow">Módulo</p>
+          <h4>Meio Ambiente</h4>
+          <p>Estudos ambientais, gestão de resíduos e LTCAT.</p>
+        </article>
+        <article class="module-card reveal reveal-delay-2" style="--pillar-color:var(--pillar-ambiente)">
+          <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-globe"/></svg></span>
+          <p class="eyebrow">Módulo</p>
+          <h4>ESG</h4>
+          <p>Indicadores ambientais, sociais e de governança, com relatório de sustentabilidade.</p>
+        </article>
+        <article class="module-card reveal" style="--pillar-color:var(--pillar-seguranca)">
+          <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-umbrella"/></svg></span>
+          <p class="eyebrow">Módulo</p>
+          <h4>Risk &amp; Insurance</h4>
+          <p>Gestão de apólices e sinistros vinculada ao risco e ao incidente que os originou.</p>
+        </article>
+        <article class="module-card reveal reveal-delay-1" style="--pillar-color:var(--pillar-qualidade)">
+          <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-clipboard-check"/></svg></span>
+          <p class="eyebrow">Módulo</p>
+          <h4>Trilha de Auditorias</h4>
+          <p>Indicadores e relatórios prontos para ISO 45001, ISO 45003, ISO 14001, GRI e ISO 27001.</p>
+        </article>
+        <article class="module-card reveal reveal-delay-2" style="--pillar-color:var(--pillar-saude)">
+          <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-graduation-cap"/></svg></span>
+          <p class="eyebrow">Módulo</p>
+          <h4>Formação</h4>
+          <p>Treinamentos obrigatórios e complementares, com controle de validade e certificados.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================== SERVIÇOS ========================== -->
+  <section id="servicos" class="section-alt" aria-labelledby="servicos-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="eyebrow">Ecossistema Heal Advisory</p>
+        <h2 id="servicos-heading" class="section-title">Mais do que uma plataforma: um ecossistema de QSHE</h2>
+        <p class="section-lead services-lead">Além do sistema, a Heal Advisory também atua diretamente ao lado da sua empresa com serviços especializados:</p>
+      </div>
+
+      <div class="card-grid services-grid">
+        <article class="service-card reveal" style="--pillar-color:var(--pillar-qualidade)">
+          <div class="service-top">
+            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-target"/></svg></span>
+            <p class="eyebrow">01 / Advisory</p>
+          </div>
+          <h4>Strategic Advisory</h4>
+          <p>Diagnóstico operacional, desenho de processos e acompanhamento de plano de ação com responsáveis e prazos definidos.</p>
+          <a href="#cta" class="btn-ghost">Saiba mais <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg></a>
+        </article>
+
+        <article class="service-card reveal reveal-delay-1" style="--pillar-color:var(--pillar-qualidade)">
+          <div class="service-top">
+            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-search-doc"/></svg></span>
+            <p class="eyebrow">02 / Audit</p>
+          </div>
+          <h4>Audit &amp; Advisory</h4>
+          <p>Auditorias internas e externas, matriz de conformidade legal e trilha de evidência completa para qualquer verificação.</p>
+          <a href="#cta" class="btn-ghost">Saiba mais <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg></a>
+        </article>
+
+        <article class="service-card reveal reveal-delay-2" style="--pillar-color:var(--pillar-seguranca)">
+          <div class="service-top">
+            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-gear-shield"/></svg></span>
+            <p class="eyebrow">03 / QSE</p>
+          </div>
+          <h4>Quality, Safety &amp; Environment</h4>
+          <p>Estruturação de SGI, conformidade ISO 45001 e 14001, mapa de risco, LTCAT, PGR, PCMSO, PGRS, EIA/RIMA, formação, gestão de EPIs, de incidentes e acidentes, e saúde ocupacional.</p>
+          <a href="#cta" class="btn-ghost">Saiba mais <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg></a>
+        </article>
+
+        <article class="service-card reveal" style="--pillar-color:var(--pillar-saude)">
+          <div class="service-top">
+            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-calendar-heart"/></svg></span>
+            <p class="eyebrow">04 / Health Promotion</p>
+          </div>
+          <h4>Health Promotion Program</h4>
+          <p>Calendário anual de saúde, campanhas de vacinação e doação de sangue, newsletter, quiz digital e talk shows, com monitoramento de viajantes, gestantes e crônicos.</p>
+          <a href="#cta" class="btn-ghost">Saiba mais <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg></a>
+        </article>
+
+        <article class="service-card reveal reveal-delay-1" style="--pillar-color:var(--pillar-saude)">
+          <div class="service-top">
+            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-brain"/></svg></span>
+            <p class="eyebrow">05 / Well-Being</p>
+          </div>
+          <h4>Quality of Life &amp; Well-Being</h4>
+          <p>Rastreio psicossocial e governança social, a base da transformação cultural da saúde dentro da empresa.</p>
+          <a href="#cta" class="btn-ghost">Saiba mais <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg></a>
+        </article>
+
+        <article class="service-card reveal reveal-delay-2" style="--pillar-color:var(--pillar-saude)">
+          <div class="service-top">
+            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-map-pin"/></svg></span>
+            <p class="eyebrow">06 / Health Point</p>
+          </div>
+          <h4>Health Point</h4>
+          <p>Licenças, plataforma de gestão, equipa, formação, abastecimento, calibração e manutenção de equipamentos, e coordenação de acesso — incluindo clínicas, hospitais, laboratórios e empresas de evacuação, com autorização automática.</p>
+          <a href="#cta" class="btn-ghost">Saiba mais <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg></a>
+        </article>
+
+        <article class="service-card reveal" style="--pillar-color:var(--pillar-ambiente)">
+          <div class="service-top">
+            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-globe"/></svg></span>
+            <p class="eyebrow">07 / Sustainability</p>
+          </div>
+          <h4>Sustainability Intelligence</h4>
+          <p>Consolidação de indicadores ambientais, sociais e de governança, com emissão de relatório de sustentabilidade em padrão GRI.</p>
+          <a href="#cta" class="btn-ghost">Saiba mais <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg></a>
+        </article>
+
+        <article class="service-card reveal reveal-delay-1" style="--pillar-color:var(--pillar-seguranca)">
+          <div class="service-top">
+            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-umbrella"/></svg></span>
+            <p class="eyebrow">08 / Risk</p>
+          </div>
+          <h4>Risk &amp; Insurance</h4>
+          <p>Matriz de risco corporativo, indicadores KRI, e gestão de apólices e sinistros vinculada diretamente ao risco que as originou.</p>
+          <a href="#cta" class="btn-ghost">Saiba mais <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg></a>
+        </article>
+
+        <article class="service-card reveal reveal-delay-2" style="--pillar-color:var(--pillar-qualidade)">
+          <div class="service-top">
+            <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-graduation-cap"/></svg></span>
+            <p class="eyebrow">09 / Academy</p>
+          </div>
+          <h4>Leadership &amp; Capability Academy</h4>
+          <p>Treinamentos técnicos e comportamentais, com trilhas online, avaliação gamificada e emissão automática de certificados.</p>
+          <a href="#cta" class="btn-ghost">Saiba mais <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SOLUÇÕES POR SEGMENTO ===================== -->
+  <section id="segmentos" aria-labelledby="segmentos-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="eyebrow">Para cada player do ecossistema</p>
+        <h2 id="segmentos-heading" class="section-title">Uma plataforma, três formas de atuar</h2>
+        <p class="section-lead">A Heal Advisory se adapta ao papel de cada player do ecossistema de QSHE.</p>
+      </div>
+
+      <div class="segment-grid">
+        <article class="segment-card reveal">
+          <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-building"/></svg></span>
+          <h3>Corporativo</h3>
+          <p>Para empresas que precisam centralizar QSHE, RH, compliance e financeiro em uma única inteligência — com visibilidade total sobre riscos, saúde e conformidade em todas as unidades e países.</p>
+        </article>
+        <article class="segment-card reveal reveal-delay-1">
+          <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-network"/></svg></span>
+          <h3>Rede Credenciada</h3>
+          <p>Para clínicas, hospitais, laboratórios e prestadores parceiros que atendem trabalhadores e comunidades — com agendamentos em laboratório e clínicas parceiras, autorizações, controle de crédito e integração direta com o prontuário do paciente.</p>
+        </article>
+        <article class="segment-card reveal reveal-delay-2">
+          <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-scale"/></svg></span>
+          <h3>Órgão Regulador</h3>
+          <p>Para reguladores e seguradoras que precisam de dados confiáveis e auditáveis sobre a conformidade das empresas que supervisionam — com relatórios padronizados e trilha de auditoria completa.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTELIGÊNCIA ARTIFICIAL ==================== -->
+  <section id="ia" class="section-alt" aria-labelledby="ia-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="eyebrow">Inteligência Artificial em destaque</p>
+        <h2 id="ia-heading" class="section-title">A IA que trabalha enquanto sua equipe cuida das pessoas</h2>
+        <p class="section-lead">Na Heal Advisory, a Inteligência Artificial não é um recurso isolado — ela está integrada ao fluxo de trabalho de quem atua na linha de frente da qualidade, segurança, saúde e meio ambiente.</p>
+      </div>
+
+      <div class="ai-grid">
+        <article class="ai-card reveal">
+          <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-bell"/></svg></span>
+          <h4>Alertas de publicações regulatórias</h4>
+          <p>A IA monitora publicações legais em cada país e avisa automaticamente quando uma nova exigência afeta a operação do cliente.</p>
+        </article>
+        <article class="ai-card reveal reveal-delay-1">
+          <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-target"/></svg></span>
+          <h4>Identificação de risco por setor empresarial</h4>
+          <p>A IA cruza setor de atividade, histórico e legislação local para apontar os riscos mais relevantes de cada projeto antes mesmo do seu início.</p>
+        </article>
+        <article class="ai-card reveal reveal-delay-2">
+          <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-mic"/></svg></span>
+          <h4>Prontuário por voz</h4>
+          <p>O profissional de saúde fala naturalmente durante o atendimento. A IA transcreve, estrutura e preenche o prontuário automaticamente — o profissional apenas revisa e confirma.</p>
+        </article>
+        <article class="ai-card reveal">
+          <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-file-check"/></svg></span>
+          <h4>Convocatórias, atestados de aptidão e formação</h4>
+          <p>Convocatórias de exames, emissão de atestados de aptidão laboral e controle de formações obrigatórias, preenchidos e atualizados automaticamente.</p>
+        </article>
+        <article class="ai-card reveal reveal-delay-1">
+          <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-hard-hat"/></svg></span>
+          <h4>Controle de EPIs e de incidentes</h4>
+          <p>Registro e acompanhamento automático de entrega de EPIs e de incidentes/acidentes, com alertas e indicadores gerados pela IA.</p>
+        </article>
+        <article class="ai-card reveal reveal-delay-2">
+          <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-clipboard-check"/></svg></span>
+          <h4>Relatórios de auditoria automáticos</h4>
+          <p>A plataforma reúne os indicadores do período e gera, com apoio de IA, resumo executivo, análise de tendências, não conformidades e plano de ação corretiva.</p>
+        </article>
+        <article class="ai-card reveal">
+          <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-chat-question"/></svg></span>
+          <h4>Dashboard inteligente</h4>
+          <p>Faça perguntas em linguagem natural sobre os dados da sua operação e receba análises instantâneas — sem depender de relatórios sob demanda.</p>
+        </article>
+        <article class="ai-card reveal reveal-delay-1">
+          <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-heart-pulse"/></svg></span>
+          <h4>Alertas preditivos de saúde</h4>
+          <p>A IA analisa o histórico de exames e sinaliza riscos antes que se tornem afastamentos ou não conformidades.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= COBERTURA MULTI-PAÍS ===================== -->
+  <section id="paises" aria-labelledby="paises-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="eyebrow">Cobertura multi-país</p>
+        <h2 id="paises-heading" class="section-title">Uma plataforma, quatro países, uma única régua de qualidade</h2>
+        <p class="section-lead">A Heal Advisory foi desenhada para operar nas particularidades legais e culturais de cada mercado onde atuamos.</p>
+      </div>
+
+      <div class="country-grid">
+        <article class="country-card reveal">
+          <p class="country-flag" aria-hidden="true">🇧🇷</p>
+          <h3>Brasil</h3>
+          <p>Conformidade com exigências de saúde e segurança do trabalho, gestão documental e relatórios de auditoria alinhados às normas nacionais.</p>
+        </article>
+        <article class="country-card reveal reveal-delay-1">
+          <p class="country-flag" aria-hidden="true">🇦🇴</p>
+          <h3>Angola</h3>
+          <p>Aderência à legislação angolana de saúde ocupacional e aos requisitos da ISO 45001, com trilhas de auditoria e retenção de dados clínicos conforme exigido por lei.</p>
+        </article>
+        <article class="country-card reveal reveal-delay-2">
+          <p class="country-flag" aria-hidden="true">🇵🇹</p>
+          <h3>Portugal</h3>
+          <p>Gestão de saúde ocupacional integrada às práticas e obrigações regulatórias do mercado português.</p>
+        </article>
+        <article class="country-card reveal">
+          <p class="country-flag" aria-hidden="true">🇲🇽</p>
+          <h3>México</h3>
+          <p>Suporte à conformidade em saúde e segurança do trabalho conforme as exigências locais, com a mesma robustez operacional dos demais países atendidos.</p>
+        </article>
+      </div>
+
+      <p class="country-closing reveal">Sua empresa opera em mais de um país. Sua gestão de QSHE também deveria.</p>
+    </div>
+  </section>
+
+  <!-- ============================ USUÁRIOS ============================ -->
+  <section id="usuarios" class="section-alt" aria-labelledby="usuarios-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="eyebrow">Usuários</p>
+        <h2 id="usuarios-heading" class="section-title">Feita para quem lida com QSHE todos os dias</h2>
+      </div>
+
+      <div class="user-grid">
+        <article class="user-card reveal">
+          <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-briefcase"/></svg></span>
+          <h4>Diretoria e Gestão</h4>
+          <p>Visão executiva de indicadores de qualidade, segurança, saúde e meio ambiente em tempo real, para decisões mais rápidas e seguras.</p>
+        </article>
+        <article class="user-card reveal reveal-delay-1">
+          <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-users"/></svg></span>
+          <h4>Equipes de QSHE</h4>
+          <p>Menos tempo em burocracia, mais tempo com as pessoas — com IA cuidando do preenchimento e da documentação.</p>
+        </article>
+        <article class="user-card reveal reveal-delay-2">
+          <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-file-check"/></svg></span>
+          <h4>RH, Compliance e Financeiro</h4>
+          <p>Acompanhamento de exames, afastamentos, obrigações regulatórias e conformidade documental em um único ambiente, com total transparência entre áreas.</p>
+        </article>
+        <article class="user-card reveal">
+          <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-search-shield"/></svg></span>
+          <h4>Auditores, Reguladores e Seguradoras</h4>
+          <p>Acesso a indicadores e trilhas de auditoria completas, prontas para certificações como ISO 45001, ISO 45003, ISO 14001, GRI e ISO 27001.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================== INSTITUCIONAL ========================== -->
+  <section id="institucional" aria-labelledby="institucional-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="eyebrow">Institucional</p>
+        <h2 id="institucional-heading" class="section-title">Quem está por trás da Heal Advisory</h2>
+      </div>
+
+      <div class="manifesto-card reveal">
+        <span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg></span>
+        <div>
+          <h3>Manifesto</h3>
+          <p>A visão da Heal Advisory sobre transformar QSHE em cultura de saúde — física, mental e social — dentro das organizações. Disponível para download em PDF.</p>
+        </div>
+        <a href="#" class="btn btn-secondary" aria-label="Baixar o Manifesto Heal Advisory em PDF">
+          <svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>
+          Baixar Manifesto (PDF)
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CTA DE CONVERSÃO ===================== -->
+  <section id="cta" class="cta-section" aria-labelledby="cta-heading">
+    <div class="container">
+      <div class="reveal">
+        <h2 id="cta-heading">Pronto para simplificar a gestão de QSHE da sua empresa?</h2>
+        <p>Fale com nossa equipe e veja, em uma demonstração personalizada, como a Heal Advisory se adapta à realidade do seu negócio e do seu país.</p>
+        <div class="btn-row">
+          <a href="mailto:contato@healadvisory.com" class="btn btn-primary btn-lg">Agendar Demonstração</a>
+          <a href="mailto:contato@healadvisory.com" class="btn btn-outline-onnavy btn-lg">Falar com um Especialista</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================ FAQ ================================ -->
+  <section id="faq" class="section-alt" aria-labelledby="faq-heading">
+    <div class="container">
+      <div class="section-header centered reveal">
+        <p class="eyebrow">Perguntas frequentes</p>
+        <h2 id="faq-heading" class="section-title">FAQ</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item reveal">
+          <summary>A Heal Advisory atende empresas com operações em mais de um país ao mesmo tempo?
+            <svg class="icon" aria-hidden="true"><use href="#icon-chevron-down"/></svg>
+          </summary>
+          <p class="faq-answer">Sim. A plataforma foi desenhada para atender operações no Brasil, Angola, Portugal e México, respeitando as exigências legais de cada mercado.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Como funciona a Inteligência Artificial na prática?
+            <svg class="icon" aria-hidden="true"><use href="#icon-chevron-down"/></svg>
+          </summary>
+          <p class="faq-answer">A IA atua em pontos específicos do fluxo — como alertas regulatórios, identificação de risco por setor, transcrição de prontuários por voz, geração de relatórios de auditoria e respostas a perguntas em linguagem natural sobre os dados da operação — sempre com revisão humana antes da confirmação final.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>A plataforma substitui as equipes de QSHE, RH e compliance?
+            <svg class="icon" aria-hidden="true"><use href="#icon-chevron-down"/></svg>
+          </summary>
+          <p class="faq-answer">Não. A Heal Advisory automatiza tarefas repetitivas e conecta as áreas, para que cada equipe dedique mais tempo às pessoas e às decisões estratégicas.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Os dados clínicos e regulatórios são armazenados com segurança?
+            <svg class="icon" aria-hidden="true"><use href="#icon-chevron-down"/></svg>
+          </summary>
+          <p class="faq-answer">Sim. A plataforma segue boas práticas de segurança da informação, controle de acesso por perfil e políticas de retenção de dados conforme a legislação de cada país.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>A Heal Advisory atende também redes credenciadas e órgãos reguladores, não só empresas?
+            <svg class="icon" aria-hidden="true"><use href="#icon-chevron-down"/></svg>
+          </summary>
+          <p class="faq-answer">Sim. Além do uso corporativo, a plataforma tem módulos específicos para rede credenciada (clínicas, hospitais, laboratórios) e para órgãos reguladores e seguradoras.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>É possível migrar dados de sistemas atuais para a Heal Advisory?
+            <svg class="icon" aria-hidden="true"><use href="#icon-chevron-down"/></svg>
+          </summary>
+          <p class="faq-answer">Sim, o processo de migração é avaliado caso a caso durante a implementação.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================================ FOOTER ================================ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" class="logo" aria-label="Heal Advisory — Positive Change, ir para o início">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M40 24a16 16 0 1 1-6-12.5" fill="none" stroke="var(--orange)" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+          <span class="logo-word">HEAL ADVISORY<span>Positive Change</span></span>
+        </a>
+        <p>Plataforma de QSHE com Inteligência Artificial.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Institucional</h4>
+        <ul>
+          <li><a href="#institucional">Manifesto (PDF)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Plataforma</h4>
+        <ul>
+          <li><a href="#modulos">Módulos</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#segmentos">Soluções por Segmento</a></li>
+          <li><a href="#ia">Inteligência Artificial</a></li>
+          <li><a href="#paises">Países Atendidos</a></li>
+          <li><a href="#usuarios">Usuários</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Política de Privacidade</a></li>
+          <li><a href="#">Termos de Uso</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="footer-bottom">© Heal Advisory. Todos os direitos reservados. Brasil · Angola · Portugal · México.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Menu mobile */
+  var navToggle = document.getElementById('navToggle');
+  var mobilePanel = document.getElementById('mobilePanel');
+
+  function closeMobilePanel(){
+    mobilePanel.classList.remove('is-open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.setAttribute('aria-label', 'Abrir menu de navegação');
+  }
+  function openMobilePanel(){
+    mobilePanel.classList.add('is-open');
+    navToggle.setAttribute('aria-expanded', 'true');
+    navToggle.setAttribute('aria-label', 'Fechar menu de navegação');
+    var firstLink = mobilePanel.querySelector('a, summary');
+    if(firstLink){ firstLink.focus(); }
+  }
+
+  navToggle.addEventListener('click', function(){
+    var expanded = navToggle.getAttribute('aria-expanded') === 'true';
+    if(expanded){ closeMobilePanel(); } else { openMobilePanel(); }
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && mobilePanel.classList.contains('is-open')){
+      closeMobilePanel();
+      navToggle.focus();
+    }
+  });
+
+  mobilePanel.querySelectorAll('a').forEach(function(link){
+    link.addEventListener('click', function(){ closeMobilePanel(); });
+  });
+
+  /* Fecha dropdowns do menu ao clicar fora ou ao abrir outro */
+  var dropdowns = document.querySelectorAll('.nav-dropdown');
+  dropdowns.forEach(function(dd){
+    dd.addEventListener('toggle', function(){
+      if(dd.open){
+        dropdowns.forEach(function(other){
+          if(other !== dd) other.removeAttribute('open');
+        });
+      }
+    });
+  });
+  document.addEventListener('click', function(e){
+    dropdowns.forEach(function(dd){
+      if(dd.open && !dd.contains(e.target)){ dd.removeAttribute('open'); }
+    });
+  });
+
+  /* Fecha outros itens de FAQ ao abrir um novo (acordeão) */
+  var faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach(function(item){
+    item.addEventListener('toggle', function(){
+      if(item.open){
+        faqItems.forEach(function(other){
+          if(other !== item) other.removeAttribute('open');
+        });
+      }
+    });
+  });
+
+  /* Animações sutis de entrada ao rolar a página */
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !reduceMotion){
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function(el){ observer.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+})();
+</script>
+</body>
+</html>
