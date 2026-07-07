@@ -598,6 +598,19 @@
   .inst-card h3{margin-bottom:var(--space-xs);}
 
   /* Social proof */
+  .logo-wall{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:var(--space-sm);
+  }
+  @media (min-width:768px){ .logo-wall{grid-template-columns:repeat(3,1fr);} }
+  @media (min-width:1024px){ .logo-wall{grid-template-columns:repeat(6,1fr);} }
+  .logo-slot{
+    height:64px;
+    background:var(--surface);
+    border:1px dashed var(--border);
+    border-radius:var(--radius-sm);
+  }
   .testimonial-card{
     border-left:4px solid var(--heal-orange);
   }
@@ -624,6 +637,73 @@
     margin-top:var(--space-lg);
   }
   @media (min-width:480px){ .cta-actions{flex-direction:row;justify-content:center;} }
+
+  /* Formulário de agendamento — spec 3.2 do design system */
+  .demo-form{
+    max-width:640px;
+    margin:var(--space-xl) auto 0;
+    text-align:left;
+    display:flex;
+    flex-direction:column;
+    gap:var(--space-sm);
+  }
+  .form-row{
+    display:grid;
+    gap:var(--space-sm);
+    grid-template-columns:1fr;
+  }
+  @media (min-width:600px){ .form-row{grid-template-columns:1fr 1fr;} }
+  .form-field{display:flex;flex-direction:column;gap:6px;}
+  .form-field label{
+    font-size:13px;
+    font-weight:600;
+    color:var(--navy-light);
+  }
+  .form-field input,.form-field select,.form-field textarea{
+    min-height:48px;
+    border-radius:var(--radius-sm);
+    border:1px solid rgba(255,255,255,0.3);
+    background:var(--surface);
+    color:var(--text-primary);
+    padding:10px 14px;
+    font-family:var(--font-body);
+    font-size:16px;
+    width:100%;
+  }
+  @media (max-width:767px){
+    .form-field input,.form-field select,.form-field textarea{min-height:44px;}
+  }
+  .form-field textarea{min-height:auto;resize:vertical;}
+  .form-field input::placeholder,.form-field textarea::placeholder{color:var(--text-secondary);}
+  .form-field input:focus-visible,
+  .form-field select:focus-visible,
+  .form-field textarea:focus-visible{
+    outline:none;
+    border-color:var(--heal-orange);
+    box-shadow:0 0 0 3px rgba(242,96,10,0.25);
+  }
+  .form-field input:invalid,.form-field select:invalid{
+    box-shadow:none;
+  }
+  .form-error{
+    color:#FFE3E0;
+    background:rgba(208,52,44,0.28);
+    border:1px solid rgba(255,180,170,0.5);
+    padding:var(--space-sm) var(--space-md);
+    border-radius:var(--radius-sm);
+    font-size:14px;
+    margin:0;
+  }
+  .form-success{
+    color:#fff;
+    background:rgba(30,158,90,0.28);
+    border:1px solid rgba(150,230,190,0.5);
+    padding:var(--space-sm) var(--space-md);
+    border-radius:var(--radius-sm);
+    font-size:14px;
+    margin:0;
+  }
+  .form-success a{color:#fff;font-weight:700;text-decoration:underline;}
 
   /* FAQ */
   .faq-item{
@@ -871,7 +951,7 @@
       <div class="section-head reveal">
         <span class="eyebrow">Plataforma</span>
         <h2 id="modulos-heading">Um sistema, todos os módulos que a sua operação precisa</h2>
-        <p class="body-lg" style="margin-top:var(--space-md);">Da contratação do trabalhador à auditoria de conformidade, a Heal Advisory acompanha todo o ciclo — organizado em Cadastro, Compliance, Qualidade, Segurança, Saúde, Meio Ambiente, ESG, Trilha de Auditorias e Formação.</p>
+        <p class="body-lg" style="margin-top:var(--space-md);">Da contratação do trabalhador à auditoria de conformidade, a Heal Advisory acompanha todo o ciclo — organizado em Cadastro, Compliance, Qualidade, Segurança, Saúde, Meio Ambiente, ESG, Risk &amp; Insurance, Trilha de Auditorias e Formação.</p>
       </div>
 
       <div class="grid grid-3 reveal">
@@ -1005,6 +1085,21 @@
             <div class="module-item">
               <dt>Relatório de Sustentabilidade</dt>
               <dd>Relatório pronto para divulgação, certificações e prestação de contas a investidores e stakeholders.</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="card card--module pillar-neutro">
+          <span class="badge badge-pillar">Risk &amp; Insurance</span>
+          <h3>Risk &amp; Insurance (Gestão da Apólice e de Sinistros)</h3>
+          <dl class="module-items">
+            <div class="module-item">
+              <dt>Matriz de Risco Corporativo e Indicadores KRI</dt>
+              <dd>Matriz de risco corporativo e indicadores-chave de risco (KRI) consolidados a partir dos dados de todos os módulos da plataforma.</dd>
+            </div>
+            <div class="module-item">
+              <dt>Gestão de Apólices e Sinistros</dt>
+              <dd>Gestão de apólices e sinistros vinculada diretamente ao risco que as originou, com histórico e acompanhamento.</dd>
             </div>
           </dl>
         </article>
@@ -1273,21 +1368,21 @@
         <span class="eyebrow eyebrow--navy">Sobre a Heal Advisory</span>
         <h2 id="institucional-heading">Quem está por trás da Heal Advisory</h2>
       </div>
-      <div class="grid grid-3 reveal">
-        <article class="card card--elevated inst-card" id="quem-somos">
-          <h3>Quem Somos</h3>
-          <p>Apresentação da empresa, origem, propósito e presença nos quatro países atendidos.</p>
-        </article>
+      <div class="grid grid-4 reveal">
         <article class="card card--elevated inst-card" id="manifesto">
           <h3>Manifesto</h3>
           <p>A visão da Heal Advisory sobre transformar QSHE em cultura de saúde — física, mental e social — dentro das organizações.</p>
+          <a class="btn btn-secondary btn-sm" style="margin-top:var(--space-sm);" href="assets/Heal-Advisory-Manifesto.pdf" download="Heal-Advisory-Manifesto.pdf">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Baixar Manifesto (PDF)
+          </a>
         </article>
         <article class="card card--elevated inst-card" id="seguranca-informacao">
           <h3>Segurança da Informação</h3>
           <p>Políticas de proteção de dados, controle de acesso e conformidade com legislações de privacidade em cada país atendido.</p>
         </article>
-        <article class="card card--elevated inst-card" id="clientes">
-          <h3>Clientes</h3>
+        <article class="card card--elevated inst-card" id="quem-acredita">
+          <h3>Quem Acredita</h3>
           <p>Empresas que já confiam na Heal Advisory, por segmento e por país.</p>
         </article>
         <article class="card card--elevated inst-card" id="conteudo">
@@ -1305,7 +1400,15 @@
         <span class="eyebrow">Confiança</span>
         <h2 id="prova-social-heading">Empresas que confiam na Heal Advisory</h2>
       </div>
-      <p class="note-placeholder reveal">(Espaço reservado para logotipos de clientes, depoimentos e cases de sucesso por país.)</p>
+      <ul class="logo-wall reveal" aria-label="Logotipos de empresas que confiam na Heal Advisory (espaço reservado)">
+        <li class="logo-slot" aria-hidden="true"></li>
+        <li class="logo-slot" aria-hidden="true"></li>
+        <li class="logo-slot" aria-hidden="true"></li>
+        <li class="logo-slot" aria-hidden="true"></li>
+        <li class="logo-slot" aria-hidden="true"></li>
+        <li class="logo-slot" aria-hidden="true"></li>
+      </ul>
+      <p class="note-placeholder reveal">(Espaço reservado para logotipos de clientes, depoimentos e cases de sucesso por país — a substituir pelas marcas reais assim que autorizadas para divulgação.)</p>
       <div class="card card--elevated testimonial-card reveal" style="margin-top:var(--space-lg);">
         <blockquote>&ldquo;Frase de depoimento do cliente sobre o impacto da Heal Advisory na operação.&rdquo;</blockquote>
         <cite>— Nome, Cargo, Empresa, País</cite>
@@ -1321,10 +1424,45 @@
         <h2 id="cta-heading">Pronto para simplificar a gestão de QSHE da sua empresa?</h2>
         <p class="body-lg" style="margin-top:var(--space-md);">Fale com nossa equipe e veja, em uma demonstração personalizada, como a Heal Advisory se adapta à realidade do seu negócio e do seu país.</p>
       </div>
-      <div class="cta-actions reveal">
-        <a class="btn btn-primary btn-lg" href="mailto:contato@healadvisory.com">Agendar Demonstração</a>
-        <a class="btn btn-secondary on-dark-btn btn-lg" href="mailto:contato@healadvisory.com">Falar com um Especialista</a>
-      </div>
+      <form class="demo-form reveal" id="demoForm" novalidate aria-labelledby="cta-heading">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="df-nome">Nome completo *</label>
+            <input type="text" id="df-nome" name="nome" autocomplete="name" required>
+          </div>
+          <div class="form-field">
+            <label for="df-empresa">Empresa *</label>
+            <input type="text" id="df-empresa" name="empresa" autocomplete="organization" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="df-email">E-mail corporativo *</label>
+            <input type="email" id="df-email" name="email" autocomplete="email" required>
+          </div>
+          <div class="form-field">
+            <label for="df-pais">País *</label>
+            <select id="df-pais" name="pais" required>
+              <option value="" disabled selected>Selecione...</option>
+              <option>Brasil</option>
+              <option>Angola</option>
+              <option>Portugal</option>
+              <option>México</option>
+              <option>Outro</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="df-mensagem">Mensagem (opcional)</label>
+          <textarea id="df-mensagem" name="mensagem" rows="3"></textarea>
+        </div>
+        <p class="form-error" id="df-error" role="alert" hidden></p>
+        <p class="form-success" id="df-success" role="status" tabindex="-1" hidden></p>
+        <div class="cta-actions">
+          <button type="submit" class="btn btn-primary btn-lg">Agendar Demonstração</button>
+          <a class="btn btn-secondary on-dark-btn btn-lg" href="mailto:contato@healadvisory.com">Falar com um Especialista</a>
+        </div>
+      </form>
       <p class="note-placeholder reveal" style="text-align:left;background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.3);color:var(--navy-light);">(Espaço reservado para tabela de planos, caso o modelo comercial seja definido nesta etapa: Starter / Professional / Enterprise, ou modelo por segmento: Corporativo / Rede Credenciada / Órgão Regulador.)</p>
     </div>
   </section>
@@ -1403,10 +1541,9 @@
       <nav class="footer-col" aria-label="Institucional">
         <h2>Institucional</h2>
         <ul>
-          <li><a href="#quem-somos">Quem Somos</a></li>
           <li><a href="#manifesto">Manifesto</a></li>
           <li><a href="#seguranca-informacao">Segurança da Informação</a></li>
-          <li><a href="#clientes">Clientes</a></li>
+          <li><a href="#quem-acredita">Quem Acredita</a></li>
           <li><a href="#conteudo">Conteúdo (E-book)</a></li>
         </ul>
       </nav>
@@ -1462,6 +1599,58 @@
     window.addEventListener('resize', function(){
       if (window.innerWidth >= 1024) closeNav();
     });
+
+    /* Formulário de Agendar Demonstração — validação e envio via mailto,
+       com link de fallback sempre visível caso o cliente de e-mail não abra. */
+    var demoForm = document.getElementById('demoForm');
+    if (demoForm){
+      var errorEl = document.getElementById('df-error');
+      var successEl = document.getElementById('df-success');
+
+      demoForm.addEventListener('submit', function(e){
+        e.preventDefault();
+        errorEl.hidden = true;
+        successEl.hidden = true;
+
+        if (!demoForm.checkValidity()){
+          demoForm.reportValidity();
+          errorEl.textContent = 'Preencha os campos obrigatórios (nome, empresa, e-mail e país) para continuar.';
+          errorEl.hidden = false;
+          return;
+        }
+
+        var data = new FormData(demoForm);
+        var nome = (data.get('nome') || '').trim();
+        var empresa = (data.get('empresa') || '').trim();
+        var email = (data.get('email') || '').trim();
+        var pais = (data.get('pais') || '').trim();
+        var mensagem = (data.get('mensagem') || '').trim() || '(sem mensagem adicional)';
+
+        var subject = encodeURIComponent('Agendar Demonstração — ' + empresa);
+        var body = encodeURIComponent(
+          'Nome: ' + nome + '\n' +
+          'Empresa: ' + empresa + '\n' +
+          'E-mail: ' + email + '\n' +
+          'País: ' + pais + '\n\n' +
+          'Mensagem:\n' + mensagem
+        );
+        var mailtoUrl = 'mailto:contato@healadvisory.com?subject=' + subject + '&body=' + body;
+
+        successEl.textContent = '';
+        var msg = document.createElement('span');
+        var firstName = nome.split(' ')[0] || '';
+        msg.textContent = 'Obrigado' + (firstName ? ', ' + firstName : '') + '! Preparamos seu e-mail para a equipe Heal Advisory. Se o aplicativo de e-mail não abrir automaticamente, ';
+        var link = document.createElement('a');
+        link.href = mailtoUrl;
+        link.textContent = 'clique aqui para enviar';
+        successEl.appendChild(msg);
+        successEl.appendChild(link);
+        successEl.hidden = false;
+        successEl.focus();
+
+        window.location.href = mailtoUrl;
+      });
+    }
 
     /* Subtle reveal-on-scroll animation, respects reduced motion */
     var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
